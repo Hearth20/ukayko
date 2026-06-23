@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Color Palette: Warm Vintage Thrift ── */
+  --color-cream: #FAF6F1;
+  --color-linen: #F0E8DB;
+  --color-terracotta: #C47A5A;
+  --color-terracotta-dark: #A85E3F;
+  --color-terracotta-light: #E8A887;
+  --color-espresso: #2C1A0E;
+  --color-espresso-light: #4A3220;
+  --color-sage: #7A9E7E;
+  --color-sage-light: #A8C5AC;
+  --color-gold: #D4A843;
+  --color-gold-light: #F0C96A;
+
+  /* ── Typography ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* ── Radius ── */
+  --radius-card: 16px;
+  --radius-btn: 10px;
+}
+
+/* ── Google Fonts Import ── */
+
+
+/* ── Base Styles ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-linen);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-terracotta-light);
+  border-radius: 3px;
+}
+
+/* ── Utility Classes ── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-terracotta { color: var(--color-terracotta); }
+.text-terracotta-dark { color: var(--color-terracotta-dark); }
+.text-espresso { color: var(--color-espresso); }
+.text-espresso-light { color: var(--color-espresso-light); }
+.text-sage { color: var(--color-sage); }
+.text-gold { color: var(--color-gold); }
+
+.bg-cream { background-color: var(--color-cream); }
+.bg-linen { background-color: var(--color-linen); }
+.bg-terracotta { background-color: var(--color-terracotta); }
+.bg-terracotta-dark { background-color: var(--color-terracotta-dark); }
+.bg-espresso { background-color: var(--color-espresso); }
+.bg-sage { background-color: var(--color-sage); }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+.animate-fade-in    { animation: fadeIn 0.4s ease-out forwards; }
+.animate-slide-in-right { animation: slideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* ── Card hover effect ── */
+.product-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -8px rgba(44, 26, 14, 0.18);
+}
+
+/* ── Gradient backgrounds ── */
+.hero-gradient {
+  background: linear-gradient(135deg, #2C1A0E 0%, #4A3220 40%, #C47A5A 100%);
+}
+.section-gradient {
+  background: linear-gradient(180deg, var(--color-linen) 0%, var(--color-cream) 100%);
+}
+
+/* ── Glass card ── */
+.glass-card {
+  background: rgba(250, 246, 241, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(196, 122, 90, 0.15);
+}
+
+/* ── Button base ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--color-terracotta);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--color-terracotta-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(196, 122, 90, 0.4);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  background: transparent;
+  color: var(--color-terracotta);
+  border: 2px solid var(--color-terracotta);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: var(--color-terracotta);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--color-espresso);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.btn-dark:hover {
+  background: var(--color-espresso-light);
+  transform: translateY(-1px);
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.badge-new       { background: #4CAF50; color: #fff; }
+.badge-brandnew  { background: var(--color-sage); color: #fff; }
+.badge-good      { background: var(--color-gold); color: var(--color-espresso); }
+.badge-fair      { background: #B0B0B0; color: #fff; }
+
+/* ── Input styles ── */
+.input-base {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1.5px solid #E0D5CB;
+  border-radius: 8px;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-espresso);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.input-base:focus {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px rgba(196, 122, 90, 0.15);
+}
+
+/* ── Cart drawer overlay ── */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 26, 14, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+  animation: fadeIn 0.2s ease-out;
+}
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(420px, 95vw);
+  background: var(--color-cream);
+  box-shadow: -20px 0 60px rgba(44, 26, 14, 0.2);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Skeleton loading ── */
+.skeleton {
+  background: linear-gradient(90deg, #EDE5DA 25%, #F5EFE7 50%, #EDE5DA 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Section spacing ── */
+.section-pad {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding: 48px 0;
+  }
+}
